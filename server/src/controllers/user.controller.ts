@@ -117,9 +117,9 @@ export const loginUser = async (req:Request,res:Response)=>{
             })
         }
        const token = jwt.sign ({
-        id:existingUser._id,
+        userId:existingUser._id,  // Changed from 'id' to 'userId'
         email:existingUser.email,
-        userSchema:existingUser.username
+        username:existingUser.username  // Fixed typo: 'userSchema' -> 'username'
        },process.env.JWT_SECRET as string,{
         expiresIn:"1h"
        })
